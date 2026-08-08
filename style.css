@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 50px 20px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: white;
+
+    overflow-x: hidden;
+}
+
+/* TÍTULO */
+
+h1 {
+    font-size: 45px;
+    margin-bottom: 25px;
+
+    opacity: 0;
+    animation: aparecer 1s ease forwards;
+}
+
+/* SUBTÍTULO */
+
+h2 {
+    max-width: 800px;
+    margin: 0 auto 40px;
+
+    font-size: 23px;
+    line-height: 1.5;
+
+    opacity: 0;
+    animation: aparecer 1s ease forwards;
+    animation-delay: 1s;
+}
+
+/* TEXTOS */
+
+.texto {
+    max-width: 800px;
+    margin: 25px auto;
+
+    padding: 25px;
+
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: left;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+
+    animation: subir 1s ease forwards;
+}
+
+/* Cada parágrafo aparece depois do outro */
+
+.texto:nth-of-type(1) {
+    animation-delay: 2s;
+}
+
+.texto:nth-of-type(2) {
+    animation-delay: 3s;
+}
+
+.texto:nth-of-type(3) {
+    animation-delay: 4s;
+}
+
+/* ANIMAÇÃO DE APARECER */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ANIMAÇÃO DOS PARÁGRAFOS */
+
+@keyframes subir {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* CORAÇÕES */
+
+#coracoes {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: -1;
+}
+
+.coracao {
+    position: absolute;
+
+    bottom: -50px;
+
+    font-size: 20px;
+
+    animation: flutuar linear forwards;
+
+    opacity: 0.8;
+}
+
+@keyframes flutuar {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .texto {
+        font-size: 16px;
+        padding: 20px;
+        line-height: 1.7;
+    }
+
+}
